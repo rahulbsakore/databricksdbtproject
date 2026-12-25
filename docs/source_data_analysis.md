@@ -259,7 +259,6 @@ sales figures across reports.
 
 ## 6. Business Rules and Assumptions
 
-## 6. Business Rules and Assumptions
 
 The following rules are proposed for this portfolio
 project and will be validated during development.
