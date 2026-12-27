@@ -1,0 +1,64 @@
+version: 2
+
+models:
+
+  - name: stg_customers
+
+    description: >
+      Standardized customer staging view containing
+      cleansed customer attributes, normalized country
+      codes and ingestion metadata.
+
+    columns:
+
+      - name: customer_id
+        description: Unique business identifier for each customer.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: first_name
+        description: Cleansed customer first name.
+        data_tests:
+          - not_null
+
+      - name: last_name
+        description: Cleansed customer last name.
+
+      - name: full_name
+        description: Full customer name derived from first and last names.
+        data_tests:
+          - not_null
+
+      - name: email
+        description: Standardized lowercase customer email address.
+        data_tests:
+          - not_null
+
+      - name: country_code
+        description: Standardized two-character customer country code.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['US', 'GB', 'CA', 'DE']
+
+      - name: customer_created_at
+        description: Timestamp when the customer account was created.
+        data_tests:
+          - not_null
+
+      - name: _source_file
+        description: Original source filename.
+        data_tests:
+          - not_null
+
+      - name: _file_modification_time
+        description: Last modification timestamp of the source file.
+        data_tests:
+          - not_null
+
+      - name: _ingested_at
+        description: Timestamp when the record was ingested into Bronze.
+        data_tests:
+          - not_null

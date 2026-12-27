@@ -1,0 +1,39 @@
+# =====================================================
+# Project: Retail Analytics Lakehouse
+# Author: Rahul Sakore
+# =====================================================
+
+name: 'dbt_retail'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_retail'
+
+# Project resource paths
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Generated directories
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Model configurations
+models:
+  dbt_retail:
+
+    staging:
+      +materialized: view
+      +tags: ["silver", "staging"]
+
+    intermediate:
+      +materialized: view
+      +tags: ["silver", "intermediate"]
+
+    marts:
+      +materialized: table
+      +tags: ["gold", "marts"]

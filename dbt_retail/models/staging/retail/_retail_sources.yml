@@ -1,0 +1,67 @@
+version: 2
+
+sources:
+  - name: retail
+    description: >
+      Raw retail datasets ingested into Databricks
+      Bronze Delta tables through COPY INTO.
+
+    database: workspace
+    schema: retail_bronze
+
+    tables:
+
+      - name: raw_customers
+        description: Raw customer profile information.
+
+        columns:
+          - name: customer_id
+            description: Unique customer identifier.
+            data_tests:
+              - unique
+              - not_null
+
+      - name: raw_products
+        description: Raw product catalog information.
+
+        columns:
+          - name: product_id
+            description: Unique product identifier.
+            data_tests:
+              - unique
+              - not_null
+
+      - name: raw_orders
+        description: Raw customer order transactions.
+
+        columns:
+          - name: order_id
+            description: Unique order identifier.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: customer_id
+            description: Customer associated with the order.
+            data_tests:
+              - not_null
+
+      - name: raw_order_items
+        description: Raw order line item transactions.
+
+        columns:
+          - name: order_item_id
+            description: Unique order line identifier.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: order_id
+            description: Associated order identifier.
+            data_tests:
+              - not_null
+
+          - name: product_id
+            description: Associated product identifier.
+            data_tests:
+              - not_null
