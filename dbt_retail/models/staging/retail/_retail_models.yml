@@ -62,3 +62,177 @@ models:
         description: Timestamp when the record was ingested into Bronze.
         data_tests:
           - not_null
+
+
+
+
+  - name: stg_products
+
+    description: >
+      Standardized product staging view containing
+      product attributes and catalog pricing.
+
+    columns:
+
+      - name: product_id
+        description: Unique product identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        description: Standardized product name.
+        data_tests:
+          - not_null
+
+      - name: product_category
+        description: Standardized product category.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Electronics', 'Home', 'Office']
+
+      - name: catalog_price
+        description: Current product catalog price.
+        data_tests:
+          - not_null
+
+      - name: _source_file
+        description: Original source filename.
+        data_tests:
+          - not_null
+
+      - name: _file_modification_time
+        description: Source file modification timestamp.
+
+      - name: _ingested_at
+        description: Bronze ingestion timestamp.
+        data_tests:
+          - not_null
+
+
+  - name: stg_orders
+
+    description: >
+      Standardized order staging view containing
+      order dates, monetary amounts and lifecycle flags.
+
+    columns:
+
+      - name: order_id
+        description: Unique order identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Customer associated with the order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: order_date
+        description: Date when the order was placed.
+        data_tests:
+          - not_null
+
+      - name: order_status
+        description: Standardized order lifecycle status.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - delivered
+                  - shipped
+                  - processing
+                  - cancelled
+
+      - name: order_amount
+        description: Original order header amount.
+        data_tests:
+          - not_null
+
+      - name: is_delivered
+        description: Indicates whether the order was delivered.
+
+      - name: is_cancelled
+        description: Indicates whether the order was cancelled.
+
+      - name: is_pending
+        description: Indicates whether the order is awaiting delivery.
+
+      - name: _source_file
+        description: Original source filename.
+
+      - name: _file_modification_time
+        description: Source file modification timestamp.
+
+      - name: _ingested_at
+        description: Bronze ingestion timestamp.
+        data_tests:
+          - not_null
+
+
+  - name: stg_order_items
+
+    description: >
+      Standardized order line items containing
+      transaction quantities, selling prices
+      and calculated line amounts.
+
+    columns:
+
+      - name: order_item_id
+        description: Unique order line identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Associated order identifier.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: product_id
+        description: Associated product identifier.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      - name: quantity
+        description: Number of units purchased.
+        data_tests:
+          - not_null
+
+      - name: unit_price
+        description: Transaction selling price per unit.
+        data_tests:
+          - not_null
+
+      - name: line_amount
+        description: Quantity multiplied by unit price.
+        data_tests:
+          - not_null
+
+      - name: _source_file
+        description: Original source filename.
+
+      - name: _file_modification_time
+        description: Source file modification timestamp.
+
+      - name: _ingested_at
+        description: Bronze ingestion timestamp.
+        data_tests:
+          - not_null
