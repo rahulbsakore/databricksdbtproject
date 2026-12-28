@@ -9,6 +9,12 @@ config-version: 2
 
 profile: 'dbt_retail'
 
+# Business configuration
+vars:
+    date_dimension_start: '2024-01-01'
+    date_dimension_end: '2027-01-01'
+    fiscal_year_start_month: 4
+
 # Project resource paths
 model-paths: ["models"]
 analysis-paths: ["analyses"]
@@ -35,5 +41,7 @@ models:
       +tags: ["silver", "intermediate"]
 
     marts:
+      +schema: retail_gold
       +materialized: table
       +tags: ["gold", "marts"]
+
