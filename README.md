@@ -25,17 +25,7 @@ ORDER BY ABS(amount_difference) DESC;
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A["CSV files<br/>Unity Catalog volume"] -->|COPY INTO| B["Bronze<br/>4 Delta tables"]
-    B --> C["Silver<br/>4 staging views"]
-    C --> D["3 intermediate views"]
-    C --> S["Customer snapshot<br/>SCD Type 2"]
-    S --> E["Gold<br/>3 dimensions"]
-    C --> E
-    E --> F["Gold<br/>2 facts"]
-    D --> F
-```
+[![Retail lakehouse architecture showing Lakeflow Jobs, Bronze ingestion, Silver views, customer snapshots and Gold facts](docs/diagrams/retail-lakehouse-architecture.png)](docs/diagrams/retail-lakehouse-architecture.png)
 
 A manually triggered Lakeflow job runs [Bronze ingestion](ingestion/sql/02_load_bronze_tables.sql) followed by `dbt deps` and `dbt build`. Inside dbt, model references determine execution order. [Full lineage](docs/architecture.md)
 
