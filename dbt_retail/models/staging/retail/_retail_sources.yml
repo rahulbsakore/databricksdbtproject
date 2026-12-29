@@ -12,13 +12,13 @@ sources:
     tables:
 
       - name: raw_customers
-        description: Raw customer profile information.
+        description: Raw customer records containing historical
+          versions from multiple ingestion batches.
 
         columns:
           - name: customer_id
-            description: Unique customer identifier.
+            description: Customer business identifier.
             data_tests:
-              - unique
               - not_null
 
       - name: raw_products

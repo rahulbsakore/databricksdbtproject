@@ -38,6 +38,22 @@ cleaned AS (
 
 ),
 
+deduplicated AS (
+
+    SELECT *
+    FROM cleaned
+
+    QUALIFY ROW_NUMBER() OVER (
+        PARTITION BY customer_id
+
+        ORDER BY
+            _ingested_at DESC,
+            _file_modification_time DESC,
+            _source_file DESC
+    ) = 1
+
+),
+
 final AS (
 
     SELECT
@@ -58,7 +74,7 @@ final AS (
         _file_modification_time,
         _ingested_at
 
-    FROM cleaned
+    FROM deduplicated
 
 )
 

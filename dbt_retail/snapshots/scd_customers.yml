@@ -1,0 +1,31 @@
+version: 2
+
+snapshots:
+
+  - name: scd_customers
+
+    description: >
+      Maintains historical customer attribute changes
+      using Slowly Changing Dimension Type 2 logic.
+
+    relation: ref('stg_customers')
+
+    config:
+      schema: retail_snapshots
+
+      unique_key: customer_id
+
+      strategy: check
+
+      check_cols:
+        - first_name
+        - last_name
+        - email
+        - country_code
+
+      hard_deletes: ignore
+
+      tags:
+        - snapshot
+        - scd_type_2
+        - customers

@@ -16,7 +16,9 @@ customers AS (
 
     SELECT
         customer_key,
-        customer_id
+        customer_id,
+        order_valid_from,
+        order_valid_to_exclusive
 
     FROM {{ ref('dim_customers') }}
 
@@ -78,6 +80,9 @@ joined AS (
 
     LEFT JOIN customers c
         ON od.customer_id = c.customer_id
+       AND od.order_date >= c.order_valid_from
+       AND (od.order_date < c.order_valid_to_exclusive
+            OR c.order_valid_to_exclusive IS NULL)
 
     LEFT JOIN products p
         ON od.product_id = p.product_id
