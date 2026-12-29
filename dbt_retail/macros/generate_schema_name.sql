@@ -12,8 +12,7 @@
 
         {{ default_schema }}
 
-    {%- elif target.name == 'dev'
-        and default_schema == 'retail_silver'
+    {%- elif default_schema == 'retail_silver'
         and node.package_name == 'dbt_retail'
         and custom_schema_name | trim in [
             'retail_gold',

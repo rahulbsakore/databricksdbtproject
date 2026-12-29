@@ -27,8 +27,14 @@ cleaned AS (
             ELSE UPPER(NULLIF(TRIM(country), ''))
         END AS country_code,
 
-        TRY_CAST(created_at AS TIMESTAMP)
-            AS customer_created_at,
+        COALESCE(
+            TRY_CAST(TRIM(created_at) AS TIMESTAMP),
+
+            TRY_TO_TIMESTAMP(
+                TRIM(created_at),
+                'M/d/yyyy H:mm'
+            )
+        ) AS customer_created_at,
 
         _source_file,
         _file_modification_time,
