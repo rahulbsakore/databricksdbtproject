@@ -32,13 +32,14 @@ sources:
               - not_null
 
       - name: raw_orders
-        description: Raw customer order transactions.
+        description: Raw customer order transactions containing historical
+          records from multiple ingestion batches.
 
         columns:
           - name: order_id
-            description: Unique order identifier.
+            description: Order business identifier that may appear
+              across multiple ingestion batches.
             data_tests:
-              - unique
               - not_null
 
           - name: customer_id

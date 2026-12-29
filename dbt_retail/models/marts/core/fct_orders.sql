@@ -5,6 +5,16 @@
 -- Author: Rahul Sakore
 -- =====================================================
 
+{{
+    config(
+        materialized='incremental',
+        incremental_strategy='merge',
+        unique_key='order_key',
+        on_schema_change='fail'
+    )
+}}
+
+
 WITH order_summary AS (
 
     SELECT *
@@ -135,3 +145,30 @@ final AS (
 
 SELECT *
 FROM final
+
+{% if is_incremental() %}
+
+EXCEPT
+
+SELECT
+    order_key,
+    customer_key,
+    date_key,
+    order_id,
+    order_status,
+    order_line_count,
+    distinct_product_count,
+    total_units,
+    header_order_amount,
+    calculated_order_amount,
+    amount_difference,
+    is_delivered,
+    is_pending,
+    is_cancelled,
+    is_missing_order_items,
+    has_missing_dimension,
+    _ingested_at
+
+FROM {{ this }}
+
+{% endif %}

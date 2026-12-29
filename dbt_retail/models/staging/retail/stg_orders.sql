@@ -18,8 +18,14 @@ cleaned AS (
 
         NULLIF(TRIM(customer_id), '') AS customer_id,
 
-        TRY_CAST(order_date AS date)
-            AS order_date,
+        COALESCE(
+            TRY_CAST(order_date AS DATE),
+
+            CAST(
+                TRY_TO_TIMESTAMP(order_date, 'M/d/yyyy')
+                AS DATE
+            )
+        ) AS order_date,
 
         LOWER(NULLIF(TRIM(status), '')) AS order_status,
         TRY_CAST(total_amount AS DECIMAL(12,2)) AS order_amount,
@@ -29,6 +35,20 @@ cleaned AS (
         _ingested_at
 
     FROM source_data
+
+),
+deduplicated AS (
+
+    SELECT *
+    FROM cleaned
+
+    QUALIFY ROW_NUMBER() OVER (
+        PARTITION BY order_id
+        ORDER BY
+            _ingested_at DESC,
+            _file_modification_time DESC,
+            _source_file DESC
+    ) = 1
 
 ),
 
@@ -61,7 +81,7 @@ final AS (
         _file_modification_time,
         _ingested_at
 
-    FROM cleaned
+    FROM deduplicated
 
 )
 
