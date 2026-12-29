@@ -13,6 +13,8 @@ dbt and Databricks learning project.
 
 ## 2. Source Inventory
 
+These counts and key expectations describe the original files. Later customer and order batches can repeat business IDs. See the [current data dictionary](data_dictionary.md) and [enforced tests](data_quality.md) for implemented behavior.
+
 | Dataset | Records | Primary Key | Grain |
 |---------|---------|-------------|-------|
 | raw_customers | 10 | customer_id | One row per customer |
@@ -21,8 +23,6 @@ dbt and Databricks learning project.
 | raw_order_items | 30 | order_item_id | One row per order line |
 
 ## 3. Data Dictionary
-
-### Customers
 
 ### Customers
 
@@ -283,7 +283,7 @@ project and will be validated during development.
 ### 6.3 Customer Data
 
 - Each customer should have a unique customer identifier.
-- Customer changes will be tracked using SCD Type 2.
+- Customer changes are tracked using [SCD Type 2](scd_type_2.md).
 - Customer names and email addresses are classified as PII.
 
 ### 6.4 Data Quality
@@ -303,7 +303,7 @@ are assumed to be USD for analytical purposes.
 
 Multi-currency support is planned as a future enhancement.
 
-## 7. Known Limitations
+## 7. Initial sample limitations
 
 | Limitation | Impact | Proposed enhancement |
 |---|---|---|
